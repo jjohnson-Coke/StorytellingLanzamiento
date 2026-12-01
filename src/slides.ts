@@ -400,7 +400,7 @@ const personajes: SlideDef = {
           .map((ch) => {
             const art =
               ch.id === 'mascota'
-                ? `<img src="${__MASCOT_SRC__}" alt="${esc(ch.alt)}" width="200" height="250" decoding="async">`
+                ? `<img src="${__MASCOT_SRC__}" alt="${esc(ch.alt)}" width="133" height="250" decoding="async">`
                 : ch.id === 'protagonista'
                   ? heroine(esc(ch.alt))
                   : mentor(esc(ch.alt));
@@ -730,7 +730,7 @@ const gracias: SlideDef = {
       </div>
       <span class="halo"></span>
       <span class="halo-ring"></span>
-      <img class="mascot-wave" src="${__MASCOT_SRC__}" alt="${esc(C.personajes.characters[0].alt)}" width="360" height="576" decoding="async">
+      <img class="mascot-wave" src="${__MASCOT_SRC__}" alt="${esc(C.personajes.characters[0].alt)}" width="306" height="576" decoding="async">
     </div>`,
   enter(s) {
     const { el, tl } = s;
