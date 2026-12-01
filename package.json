@@ -4,13 +4,16 @@
   "private": true,
   "description": "Presentación web del lanzamiento de la marca Tec360 (VPAF).",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "spell": "cspell --no-progress \"src/**/*\" \"index.html\" \"README.md\"",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name tec360-lanzamiento"
+    "deploy": "wrangler deploy",
+    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name tec360-lanzamiento"
   },
   "dependencies": {
     "gsap": "^3.15.1"

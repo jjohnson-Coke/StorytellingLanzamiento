@@ -4,7 +4,7 @@ Presentación web para el evento de lanzamiento de la marca Tec360 (Vicepresiden
 
 ## Correrlo localmente
 
-Requiere Node 20 o superior (ver `.nvmrc`).
+Requiere Node 22 o superior (ver `.nvmrc`).
 
 ```bash
 npm install
@@ -20,7 +20,8 @@ Otros comandos:
 | `npm run build` | Revisa los tipos y genera la versión final en `dist/` |
 | `npm run preview` | Sirve localmente la versión de `dist/` |
 | `npm run spell` | Revisa la ortografía de `src/` con cspell (diccionario español) |
-| `npm run deploy` | Publica manualmente en Cloudflare Pages con Wrangler |
+| `npm run deploy` | Publica manualmente en Cloudflare Workers con Wrangler |
+| `npm run deploy:pages` | Publica manualmente en un proyecto de Cloudflare Pages |
 
 ## Editar textos
 
@@ -68,13 +69,26 @@ En la slide 11 (la revelación), el primer avance dispara el desbloqueo de la ma
 
 En pantalla completa, los controles se ocultan tras 2.5 s sin mover el mouse.
 
-## Publicación en Cloudflare Pages
+## Publicación en Cloudflare
 
-- Comando de build: `npm run build`
-- Directorio de salida: `dist`
-- Versión de Node: `20` (variable `NODE_VERSION=20`)
+El repositorio funciona con los dos caminos que ofrece Cloudflare. Elige solo uno.
 
-`public/_headers` define la caché larga para `/assets/*` y cabeceras de seguridad básicas.
+**Opción A · Pages (recomendada)**: Workers & Pages → Create → pestaña **Pages** → Connect to Git.
+
+- Framework preset: `None`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Variable de entorno: `NODE_VERSION` = `22`
+
+Pages ignora `wrangler.toml` (no tiene `pages_build_output_dir`) y usa estos valores del panel.
+
+**Opción B · Workers**: Workers & Pages → Create → **Import a repository**.
+
+- Nombre del proyecto: `tec360-lanzamiento` (debe coincidir con `name` en `wrangler.toml`)
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+En ambos casos, cada push a `main` se publica solo. `public/_headers` define la caché larga para `/assets/*` y cabeceras de seguridad básicas.
 
 ## Estructura
 
