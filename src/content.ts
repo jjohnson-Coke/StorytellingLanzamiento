@@ -34,7 +34,7 @@ export const agenda = {
     { time: '5:00 p.m.', activity: 'Apertura de puertas', detail: 'Registro · Túnel' },
     { time: '5:15 p.m.', activity: 'Playground 360', detail: 'Experiencia · Coctel de bienvenida' },
     { time: '6:00 p.m.', activity: 'Ceremonia', detail: 'Bienvenida e introducción' },
-    { time: '6:55 p.m.', activity: 'Espectáculo', detail: 'Video de cierre · Musical en vivo estilo Broadway y luces' },
+    { time: '6:55 p.m.', activity: 'Espectáculo', detail: 'Musical en vivo estilo Broadway y luces' },
     { time: '7:00 p.m.', activity: 'Cierre', detail: 'Invitación al coctel de networking' },
   ],
 };
