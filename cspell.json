@@ -1,0 +1,58 @@
+{
+  "version": "0.2",
+  "language": "en,es",
+  "import": [
+    "@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "package-lock.json",
+    "public"
+  ],
+  "words": [
+    "Tec360",
+    "Tec",
+    "VPAF",
+    "LiVE",
+    "Outfit",
+    "Playground",
+    "Masterclasses",
+    "networking",
+    "Broadway",
+    "ALR",
+    "EGS",
+    "CONECTA",
+    "IFE",
+    "Fototeca",
+    "Abelardo",
+    "Sada",
+    "coctel",
+    "Coctel",
+    "Desmotivación",
+    "metaverso",
+    "cian"
+  ],
+  "ignoreRegExpList": [
+    "#[0-9A-Fa-f]{3,8}\\b"
+  ],
+  "ignoreWords": [
+    "gsap",
+    "lede",
+    "mcard",
+    "mcards",
+    "mers",
+    "nline",
+    "npulse",
+    "nums",
+    "pcard",
+    "pmove",
+    "pname",
+    "ptag",
+    "ptcs",
+    "pwrap",
+    "roledescription",
+    "sbase",
+    "yoyo"
+  ]
+}
