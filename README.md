@@ -28,21 +28,14 @@ Otros comandos:
 Todo el contenido está en **`src/content.ts`**. Cambia los textos ahí sin tocar el diseño.
 
 - Los fragmentos escritos como `c('texto')` se pintan en cian.
-- Los datos entre corchetes (`[Fecha del evento]`, `[Zona del salón]`) son pendientes. Se cambian una sola vez en el objeto `event`, al inicio del archivo.
+- La fecha y la zona del salón se cambian una sola vez en el objeto `event`, al inicio del archivo. Los datos entre corchetes (como `[Zona del salón]`) son pendientes y se muestran tal cual.
 - Después de editar, corre `npm run spell` para confirmar que no haya errores de ortografía.
 
-## Cambiar las fotos de la línea del tiempo
+## Cambiar los íconos de la línea del tiempo
 
-1. Copia las imágenes a `public/assets/timeline/` (por ejemplo `1943.jpg`). Se recomienda una proporción horizontal de unos 260×170 px o mayor.
-2. En `src/content.ts`, dentro de `lineaTiempo.milestones`, escribe la ruta en `photo` y una descripción en `photoAlt`:
+Cada hito de `lineaTiempo.milestones` en `src/content.ts` tiene un campo `icon`. Los íconos disponibles (`landmark`, `laptop`, `smile`, `live`, `cube`, `users`) están en `TIMELINE_ICONS`, dentro de `src/art.ts`. Para agregar uno nuevo, añade su trazo SVG (24×24, estilo línea) a ese objeto y su nombre al tipo `TimelineIcon`.
 
-   ```ts
-   { year: '1943', text: 'Nace el Tecnológico de Monterrey.', photo: '/assets/timeline/1943.jpg', photoAlt: 'Campus en 1943' },
-   ```
-
-Mientras `photo` esté vacío, se muestra el marco punteado «[Foto de archivo]».
-
-> Los archivos de `/assets/` se guardan en caché por un año. Si reemplazas una foto ya publicada, usa un nombre de archivo nuevo (por ejemplo `1943-v2.jpg`).
+El hito destacado (`highlight: true`) muestra el logo TEC360 en lugar de un ícono.
 
 ## Mascota
 

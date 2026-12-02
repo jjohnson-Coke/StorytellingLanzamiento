@@ -25,13 +25,13 @@
     "CONECTA",
     "IFE",
     "Fototeca",
-    "Abelardo",
     "Sada",
     "coctel",
     "Coctel",
     "Desmotivación",
     "metaverso",
-    "cian"
+    "cian",
+    "Tecmilenio"
   ],
   "ignoreRegExpList": [
     "#[0-9A-Fa-f]{3,8}\\b"

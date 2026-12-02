@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import * as C from './content';
 import type { Rich } from './content';
-import { ring, logo, icon, heroine, mentor, station, STATION_SIZE, visitor } from './art';
+import { ring, logo, icon, timelineIcon, heroine, mentor, station, STATION_SIZE, visitor } from './art';
 
 /* ==========================================================
    Tipos
@@ -208,13 +208,7 @@ const linea: SlideDef = {
         ${C.lineaTiempo.milestones
           .map(
             (m) => `<div class="tl-item${m.highlight ? ' is-hl' : ''}">
-              <div class="tl-photo">${
-                m.highlight
-                  ? logo()
-                  : m.photo
-                    ? `<img src="${esc(m.photo)}" alt="${esc(m.photoAlt ?? m.text)}" loading="lazy" decoding="async">`
-                    : `<span>${esc(C.lineaTiempo.photoPlaceholder)}</span>`
-              }</div>
+              <div class="tl-box">${m.highlight ? logo() : m.icon ? timelineIcon(m.icon) : ''}</div>
               <span class="tl-dot"></span>
               <div class="tl-year">${esc(m.year)}</div>
               <p class="tl-text">${esc(m.text)}</p>
@@ -239,12 +233,12 @@ const linea: SlideDef = {
       const hl = it.classList.contains('is-hl');
       if (hl) {
         tl.from(q(it, '.tl-dot'), { scale: 0, duration: 0.4, ease: 'back.out(3)' }, at);
-        tl.from(q(it, '.tl-photo'), { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, at);
+        tl.from(q(it, '.tl-box'), { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, at);
         tl.from(qa(it, '.tl-year, .tl-text'), { y: 30, autoAlpha: 0, duration: 0.5, ease: E, stagger: 0.06 }, at + 0.05);
-        tl.fromTo(q(it, '.tl-photo'), { filter: 'brightness(1.8)' }, { filter: 'brightness(1)', duration: 0.6, ease: 'sine.out', clearProps: 'filter' }, at + 0.25);
+        tl.fromTo(q(it, '.tl-box'), { filter: 'brightness(1.8)' }, { filter: 'brightness(1)', duration: 0.6, ease: 'sine.out', clearProps: 'filter' }, at + 0.25);
       } else {
         tl.from(q(it, '.tl-dot'), { scale: 0, duration: 0.35, ease: 'back.out(3)' }, at);
-        tl.from(qa(it, '.tl-photo, .tl-year, .tl-text'), { y: 36, autoAlpha: 0, duration: 0.45, ease: E, stagger: 0.05 }, at);
+        tl.from(qa(it, '.tl-box, .tl-year, .tl-text'), { y: 36, autoAlpha: 0, duration: 0.45, ease: E, stagger: 0.05 }, at);
       }
     });
     tl.from(q(el, '.footer'), { autoAlpha: 0, duration: 0.6, ease: 'sine.out' }, 0.6);
@@ -319,7 +313,7 @@ const islas: SlideDef = {
         })
         .join('')}
       <span class="ptc"></span><span class="ptc"></span><span class="ptc"></span>
-      ${C.islas.islands.map((i) => `<span class="sbase" style="left:${i.x - 130}px;top:${i.station === 'floor' ? 836 : 822}px"></span>`).join('')}
+      ${C.islas.islands.map((i) => `<span class="sbase" style="left:${i.x - 130}px;top:822px"></span>`).join('')}
       ${C.islas.islands
         .map((i) => {
           const sz = STATION_SIZE[i.station];
@@ -331,12 +325,14 @@ const islas: SlideDef = {
         <p class="eyebrow">${esc(C.islas.eyebrow)}</p>
         <h2 class="title">${esc(C.islas.title)}</h2>
       </div>
+      <p class="isl-note">${esc(C.islas.note)}</p>
       ${C.islas.islands.map((i) => `<div class="isl-icon" style="left:${i.x}px">${icon(i.icon)}<span>${esc(i.name)}</span></div>`).join('')}
     </div>`;
   },
   enter(s) {
     const { el, tl } = s;
     up(tl, qa(el, '.head > *'), 0);
+    tl.from(q(el, '.isl-note'), { x: 40, autoAlpha: 0, duration: 0.7, ease: E }, 0.5);
     tl.from(q(el, '.isl-floor'), { scale: 0.7, autoAlpha: 0, transformOrigin: '50% 84%', duration: 1, ease: E }, 0);
     tl.from(qa(el, '.isl-icon'), { y: -90, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.06 }, 0.1);
     tl.from(qa(el, '.beam'), { scaleY: 0, duration: 0.55, ease: E, stagger: 0.06 }, 0.3);
@@ -369,10 +365,42 @@ const islas: SlideDef = {
     spin();
     s.loop(gsap.to(g, { t: Math.PI, duration: 6, ease: 'none', repeat: -1, onUpdate: spin }), 0.2);
 
-    // Túnel infinito: rectángulos que laten de afuera hacia adentro
-    const pulse = gsap.timeline({ repeat: -1, repeatDelay: 0.2 });
-    pulse.to(qa(el, '.tun-r'), { opacity: 1, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1, stagger: 0.22 });
-    s.loop(pulse, 0.6);
+    // Search Bar: la búsqueda se escribe sola y aparecen resultados
+    const typed = q(el, '.s-typed');
+    const caret = q(el, '.s-caret');
+    const results = qa(el, '.s-results rect');
+    const search = gsap.timeline({ repeat: -1, repeatDelay: 0.4 });
+    search
+      .fromTo(typed, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.3, ease: 'steps(8)' }, 0)
+      .fromTo(caret, { x: -58 }, { x: 0, duration: 1.3, ease: 'steps(8)' }, 0)
+      .fromTo(results, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E, stagger: 0.12 }, 1.45)
+      .to([typed, ...results], { autoAlpha: 0, duration: 0.4, ease: 'sine.in' }, 3.6)
+      .set(typed, { autoAlpha: 1, scaleX: 0 }, 4.0);
+    s.loop(search, 0.8);
+    s.loop(gsap.fromTo(caret, { opacity: 1 }, { opacity: 0.1, duration: 0.5, ease: 'steps(1)', yoyo: true, repeat: -1 }), 0.8);
+
+    // Podcast: ondas de sonido que salen del micrófono
+    s.loop(
+      gsap.to(qa(el, '.pod-w'), {
+        opacity: 1,
+        duration: 0.5,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        repeatDelay: 0.6,
+        delay: (i: number) => Math.floor(i / 2) * 0.22,
+      }),
+      0.8,
+    );
+
+    // Chatbot: la conversación aparece en secuencia
+    const bubbles = qa(el, '.c-b1, .c-b2, .c-b3');
+    const chat = gsap.timeline({ repeat: -1, repeatDelay: 0.3 });
+    chat
+      .fromTo(bubbles, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E, stagger: 0.7 }, 0)
+      .to(bubbles, { autoAlpha: 0, duration: 0.4, ease: 'sine.in' }, 4.2);
+    s.loop(chat, 0.8);
+    s.loop(gsap.to(qa(el, '.c-dot'), { y: -5, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.15 }), 0.8);
 
     // Reflejo del espejo
     s.loop(gsap.fromTo(q(el, '.mirror-sheen'), { x: -40 }, { x: 260, duration: 4.5, ease: 'sine.inOut', repeat: -1, repeatDelay: 1.5 }), 0.9);
@@ -523,25 +551,39 @@ const problema: SlideDef = {
   html: () => `
     <div class="slide__bg bg-gray">
       <span class="fog f1"></span><span class="fog f2"></span><span class="fog f3"></span>
+      <span class="dawn"></span>
     </div>
     <div class="slide__content">
       <div class="col">
         <p class="eyebrow">${esc(C.problema.eyebrow)}</p>
         <h2 class="title">${esc(C.problema.title)}</h2>
         <span class="sep"></span>
-        ${C.problema.words.map((w, i) => `<p class="word w${i + 1}">${esc(w)}</p>`).join('')}
+        <div class="shifts">
+          ${C.problema.shifts
+            .map(
+              (sh) => `<div class="shift"><span class="from">${esc(sh.from)}<span class="strike"></span></span>
+              <svg class="to-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="to">${esc(sh.to)}</span></div>`,
+            )
+            .join('')}
+        </div>
         <p class="body">${esc(C.problema.body)}</p>
       </div>
     </div>`,
   enter(s) {
     const { el, tl } = s;
     tl.from(qa(el, '.fog'), { autoAlpha: 0, duration: 1.2, ease: 'sine.out', stagger: 0.1 }, 0);
+    tl.from(q(el, '.dawn'), { autoAlpha: 0, scale: 0.7, duration: 1.2, ease: 'sine.out' }, 0);
     tl.fromTo(
-      qa(el, '.col > *'),
+      qa(el, '.col > .eyebrow, .col > .title, .col > .sep, .shift .from, .col > .body'),
       { filter: 'blur(20px)', autoAlpha: 0, y: 16 },
-      { filter: 'blur(0px)', autoAlpha: 1, y: 0, duration: 0.75, ease: 'power2.out', stagger: 0.07, clearProps: 'filter' },
+      { filter: 'blur(0px)', autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.06, clearProps: 'filter' },
       0,
     );
+    tl.from(qa(el, '.strike'), { scaleX: 0, duration: 0.35, ease: 'power2.inOut', stagger: 0.08 }, 0.45);
+    tl.from(qa(el, '.to-arrow'), { x: -24, autoAlpha: 0, duration: 0.4, ease: E, stagger: 0.08 }, 0.55);
+    tl.from(qa(el, '.to'), { x: -40, autoAlpha: 0, duration: 0.5, ease: E, stagger: 0.08 }, 0.6);
+    s.loop(gsap.to(q(el, '.dawn'), { scale: 1.06, opacity: 0.85, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 1.2);
     const [f1, f2, f3] = qa(el, '.fog');
     s.loop(gsap.to(f1, { x: -120, y: 40, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 0.5);
     s.loop(gsap.to(f2, { x: 90, y: -50, duration: 19, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 0.5);
@@ -726,11 +768,9 @@ const gracias: SlideDef = {
         <h2 class="display">${lines([C.gracias.title])}</h2>
         <span class="sep"></span>
         <p class="big">${lines(C.gracias.lines)}</p>
-        <div>${logo()}</div>
       </div>
       <span class="halo"></span>
-      <span class="halo-ring"></span>
-      <img class="mascot-wave" src="${__MASCOT_SRC__}" alt="${esc(C.personajes.characters[0].alt)}" width="360" height="576" decoding="async">
+      <div class="thanks-ring">${ring()}</div>
     </div>`,
   enter(s) {
     const { el, tl } = s;
@@ -738,14 +778,13 @@ const gracias: SlideDef = {
     maskUp(tl, qa(el, '.display .line'), 0.05);
     growX(tl, q(el, '.sep'), 0.35);
     maskUp(tl, qa(el, '.big .line'), 0.4);
-    blurIn(tl, q(el, '.logo'), 0.55);
     tl.from(q(el, '.halo'), { scale: 0.5, autoAlpha: 0, duration: 1, ease: E }, 0.05);
-    tl.from(q(el, '.halo-ring'), { scale: 0.8, autoAlpha: 0, duration: 1, ease: E }, 0.15);
-    blurIn(tl, q(el, '.mascot-wave'), 0.2, { y: 60 });
-    const m = q(el, '.mascot-wave');
-    s.loop(gsap.to(m, { y: -16, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 1.1);
-    s.loop(gsap.to(m, { rotation: 1.6, transformOrigin: '50% 90%', duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 1.1);
-    s.loop(gsap.to(q(el, '.halo'), { scale: 1.04, opacity: 0.85, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 1.1);
+    gsap.set(q(el, '.ring-glow'), { opacity: 0.35 });
+    spinIn(tl, qa(el, '.ring svg'), 0.05);
+    blurIn(tl, q(el, '.ring .logo'), 0.3);
+    ringLoops(s, el, 1.15);
+    s.loop(gsap.to(q(el, '.thanks-ring'), { y: -12, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 1.15);
+    s.loop(gsap.to(q(el, '.halo'), { scale: 1.05, opacity: 0.8, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }), 1.15);
   },
 };
 

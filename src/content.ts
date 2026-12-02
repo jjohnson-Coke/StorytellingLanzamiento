@@ -4,8 +4,8 @@
  * Edita los textos sin tocar el diseño. Reglas:
  * - Los fragmentos `{ text, accent: true }` se pintan en cian.
  * - Los corchetes [ ] marcan datos pendientes; se muestran tal cual.
- * - Para poner una foto en la línea del tiempo, copia la imagen a
- *   public/assets/timeline/ y escribe su ruta en `photo`.
+ * - Cada hito de la línea del tiempo lleva un ícono (`icon`); los
+ *   disponibles están en src/art.ts (TIMELINE_ICONS).
  */
 
 /** Texto con partes resaltadas en cian. */
@@ -14,7 +14,7 @@ const c = (text: string) => ({ text, accent: true as const });
 
 export const event = {
   brand: 'Tec360',
-  date: '[Fecha del evento]',
+  date: '10 de marzo',
   hall: '[Zona del salón]',
 };
 
@@ -35,7 +35,7 @@ export const agenda = {
     { time: '5:15 p.m.', activity: 'Playground 360', detail: 'Experiencia · Coctel de bienvenida' },
     { time: '6:00 p.m.', activity: 'Ceremonia', detail: 'Bienvenida, introducción y lanzamiento' },
     { time: '6:55 p.m.', activity: 'Espectáculo', detail: 'Musical en vivo estilo Broadway y luces' },
-    { time: '7:00 p.m.', activity: 'Cierre', detail: 'Invitación al coctel de networking' },
+    { time: '7:00 p.m.', activity: 'Cierre', detail: 'Invitación al coctel de networking y regreso al Playground\u00a0de\u00a0experiencias' },
   ],
 };
 
@@ -43,16 +43,16 @@ export const tunnel = {
   nav: 'El túnel',
   eyebrow: 'El túnel',
   title: 'Un viaje en el tiempo',
-  subtitle: 'De 1943 a hoy: la historia de la educación continua',
+  subtitle: 'De 1943 a hoy: la historia de la Educación Continua',
 };
+
+export type TimelineIcon = 'landmark' | 'laptop' | 'smile' | 'live' | 'cube' | 'users';
 
 export interface Milestone {
   year: string;
   text: string;
-  /** Ruta opcional de la foto, por ejemplo '/assets/timeline/1943.jpg'. */
-  photo?: string;
-  /** Texto alternativo de la foto (accesibilidad). */
-  photoAlt?: string;
+  /** Ícono del recuadro (se ignora en el hito destacado, que muestra el logo). */
+  icon?: TimelineIcon;
   highlight?: boolean;
 }
 
@@ -60,16 +60,16 @@ export const lineaTiempo = {
   nav: 'Línea del tiempo',
   eyebrow: 'Línea del tiempo',
   title: 'Así llegamos hasta hoy',
-  photoPlaceholder: '[Foto de archivo]',
   milestones: [
-    { year: '1943', text: 'Nace el Tecnológico de Monterrey.', photo: undefined },
-    { year: '1996', text: 'La Universidad Virtual lleva la educación continua a México y Latinoamérica.', photo: undefined },
-    { year: '2020', text: 'Llegan los programas LiVE: educación continua a distancia y en vivo.', photo: undefined },
-    { year: '2022', text: 'Educación Continua Digital suma nuevas áreas temáticas y llega al metaverso.', photo: undefined },
-    { year: '2024', text: 'Más de 158 mil participantes en educación continua.', photo: undefined },
+    { year: '1943', text: 'Nace el Tecnológico de Monterrey.', icon: 'landmark' },
+    { year: '1996', text: 'La Universidad Virtual lleva la Educación Continua a México y Latinoamérica.', icon: 'laptop' },
+    { year: '2013', text: 'Tecmilenio crea el primer Instituto de Ciencias de la Felicidad en México y suma el bienestar a la Educación Continua.', icon: 'smile' },
+    { year: '2020', text: 'Llegan los programas LiVE: Educación Continua a distancia y en vivo.', icon: 'live' },
+    { year: '2022', text: 'Educación Continua Digital suma nuevas áreas temáticas y llega al metaverso.', icon: 'cube' },
+    { year: '2024', text: 'Más de 158 mil participantes en Educación Continua.', icon: 'users' },
     { year: '2026', text: 'Nace Tec360: aprendizaje para toda la vida.', highlight: true },
   ] as Milestone[],
-  footer: 'Fuentes: Tecnológico de Monterrey (CONECTA, Observatorio IFE, Mosaico, boletín 81 aniversario).',
+  footer: 'Fuentes: Tecnológico de Monterrey (CONECTA, Observatorio IFE, Mosaico, boletín 81 aniversario) y Universidad Tecmilenio.',
 };
 
 export const bienvenida = {
@@ -78,27 +78,28 @@ export const bienvenida = {
   title: ['Playground', [c('360')]] as Rich[],
   tagline: ['Aquí no se viene a ver.', ['Se viene a ', c('descubrir.')]] as Rich[],
   steps: [
-    { n: '01', title: 'Explora', text: 'Recorre las 7 islas de experiencias a tu ritmo.' },
+    { n: '01', title: 'Explora', text: 'Recorre las islas de experiencias a tu ritmo.' },
     { n: '02', title: 'Gana', text: 'Cada reto superado suma un sello a tu pasaporte 360.' },
     { n: '03', title: 'Desbloquea', text: 'Con todos los sellos, desbloqueas tu recompensa en la ceremonia.', highlight: true },
   ],
 };
 
-export type IslandIcon = 'bot' | 'cap' | 'globe' | 'panels' | 'infinity' | 'play' | 'grid';
-export type StationKind = 'kiosk' | 'globe' | 'mirror' | 'tunnel' | 'floor';
+export type IslandIcon = 'bot' | 'cap' | 'globe' | 'panels' | 'search' | 'mic' | 'chat';
+export type StationKind = 'kiosk' | 'globe' | 'mirror' | 'search' | 'podcast' | 'chat';
 
 export const islas = {
   nav: 'Islas de experiencias',
   eyebrow: 'Islas de experiencias',
   title: 'Playground 360',
+  note: 'Implementaremos 3 de estas 7 islas',
   islands: [
     { name: 'Avatares del Futuro', icon: 'bot', station: 'kiosk', x: 150 },
     { name: 'Masterclasses', icon: 'cap', station: 'kiosk', x: 420 },
     { name: 'Esfera 360', icon: 'globe', station: 'globe', x: 690 },
     { name: 'Espejo del Futuro', icon: 'panels', station: 'mirror', x: 960 },
-    { name: 'Infinity Tunnel', icon: 'infinity', station: 'tunnel', x: 1230 },
-    { name: 'Motion Wall', icon: 'play', station: 'kiosk', x: 1500 },
-    { name: 'Digital Floor', icon: 'grid', station: 'floor', x: 1770 },
+    { name: 'Search Bar', icon: 'search', station: 'search', x: 1230 },
+    { name: 'Podcast', icon: 'mic', station: 'podcast', x: 1500 },
+    { name: 'Chatbot de atención', icon: 'chat', station: 'chat', x: 1770 },
   ] as Array<{ name: string; icon: IslandIcon; station: StationKind; x: number }>,
 };
 
@@ -161,8 +162,8 @@ export const momentos = {
   eyebrow: 'La ceremonia',
   title: 'Tres momentos clave',
   cards: [
-    { n: '01', title: 'La plática', text: 'Donde nace la idea de la educación continua.', tone: 'default' },
-    { n: '02', title: 'El problema', text: 'Desmotivación, falta de rumbo y un panorama gris.', tone: 'gray' },
+    { n: '01', title: 'La plática', text: 'Donde nace la idea de la Educación Continua.', tone: 'default' },
+    { n: '02', title: 'El reto', text: 'Un panorama gris que marca el inicio del viaje.', tone: 'gray' },
     { n: '03', title: 'La revelación', text: 'Tec360, la herramienta que lo resuelve.', tone: 'accent' },
   ] as Array<{ n: string; title: string; text: string; tone: 'default' | 'gray' | 'accent' }>,
 };
@@ -171,20 +172,25 @@ export const origen = {
   nav: 'Momento 01 · El origen',
   eyebrow: 'Momento 01 · El origen',
   title: 'Una plática que lo cambió todo',
-  body: 'Abelardo L. Rodríguez y Eugenio Garza Sada conversan sobre una idea sencilla y poderosa: que aprender no termine al graduarse.',
-  closing: ['Ahí nace la ', c('educación continua.')] as Rich,
+  body: 'Antonio L. Rodríguez y Eugenio Garza Sada conversan sobre una idea sencilla y poderosa: que aprender no termine al graduarse.',
+  closing: ['Ahí nace la ', c('Educación Continua.')] as Rich,
   people: [
-    { initials: 'ALR', name: 'Abelardo L. Rodríguez' },
+    { initials: 'ALR', name: 'Antonio L. Rodríguez' },
     { initials: 'EGS', name: 'Eugenio Garza Sada' },
   ],
 };
 
 export const problema = {
-  nav: 'Momento 02 · El problema',
-  eyebrow: 'Momento 02 · El problema',
-  title: 'Un panorama gris',
-  words: ['Desmotivación.', 'Falta de rumbo.', 'Estancamiento.'],
-  body: 'Hoy muchas personas sienten que se quedaron atrás y no saben hacia dónde ir. Es el duelo de nuestra protagonista, y el de mucha gente en esta sala.',
+  nav: 'Momento 02 · El reto',
+  eyebrow: 'Momento 02 · El reto',
+  title: 'Aquí empieza el viaje',
+  /** Cada reto (en gris, tachado) se transforma en su meta (en cian). */
+  shifts: [
+    { from: 'Desmotivación', to: 'Propósito.' },
+    { from: 'Falta de rumbo', to: 'Dirección.' },
+    { from: 'Estancamiento', to: 'Crecimiento.' },
+  ],
+  body: 'Muchas personas sienten que se quedaron atrás y no saben hacia dónde ir. Ahí comienza nuestra historia: la protagonista, junto a su compañero y su guía, emprende el viaje para recuperar el rumbo. Y no viaja sola: la acompaña mucha gente en esta sala.',
 };
 
 export const reveal = {
