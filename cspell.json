@@ -33,7 +33,8 @@
     "cian",
     "Tecmilenio",
     "storytellinglanzamiento",
-    "TEC360"
+    "TEC360",
+    "redescubrirnos"
   ],
   "ignoreRegExpList": [
     "#[0-9A-Fa-f]{3,8}\\b"

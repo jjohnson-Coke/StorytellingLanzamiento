@@ -196,9 +196,9 @@ export const problema = {
   title: 'Aquí empieza el viaje',
   /** Cada reto (en gris, tachado) se transforma en su meta (en cian). */
   shifts: [
-    { from: 'Desmotivación', to: 'Propósito.' },
-    { from: 'Falta de rumbo', to: 'Dirección.' },
-    { from: 'Estancamiento', to: 'Crecimiento.' },
+    { from: 'Desmotivación', to: 'Propósito' },
+    { from: 'Falta de rumbo', to: 'Dirección' },
+    { from: 'Estancamiento', to: 'Crecimiento' },
   ],
   body: 'Muchas personas sienten que se quedaron atrás y no saben hacia dónde ir. Ahí comienza nuestra historia: la protagonista, junto a su compañero y su guía, emprende el viaje para recuperar el rumbo. Y no viaja sola: la acompaña mucha gente en esta sala.',
 };
@@ -206,14 +206,14 @@ export const problema = {
 export const reveal = {
   nav: 'Momento 03 · La revelación',
   eyebrow: 'Momento 03 · La revelación',
-  question: '¿Y si existiera una forma de recuperar el rumbo?',
+  question: '¿Y si hubiera una forma de redescubrirnos?',
   answer: ['TEC360 es la herramienta que ', c('lo resuelve.')] as Rich,
 };
 
 export const networking = {
   nav: 'Networking',
   eyebrow: 'Networking',
-  title: ['Conecta.', 'Comparte.', [c('Continúa.')]] as Rich[],
+  title: ['Conecta', 'Comparte', [c('Continúa')]] as Rich[],
   body: 'El salón se abre para el coctel: encuentra a quienes, como tú, quieren seguir aprendiendo.',
   pills: ['7:00 p.m.', 'Coctel'],
   hub: '360',
