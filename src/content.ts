@@ -15,7 +15,6 @@ const c = (text: string) => ({ text, accent: true as const });
 export const event = {
   brand: 'TEC360',
   date: '10 de marzo',
-  hall: '[Zona del salón]',
 };
 
 export const portada = {
@@ -216,7 +215,7 @@ export const networking = {
   eyebrow: 'Networking',
   title: ['Conecta.', 'Comparte.', [c('Continúa.')]] as Rich[],
   body: 'El salón se abre para el coctel: encuentra a quienes, como tú, quieren seguir aprendiendo.',
-  pills: ['7:00 p.m.', 'Coctel', event.hall],
+  pills: ['7:00 p.m.', 'Coctel'],
   hub: '360',
 };
 

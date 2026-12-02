@@ -28,7 +28,7 @@ Otros comandos:
 Todo el contenido está en **`src/content.ts`**. Cambia los textos ahí sin tocar el diseño.
 
 - Los fragmentos escritos como `c('texto')` se pintan en cian.
-- La fecha y la zona del salón se cambian una sola vez en el objeto `event`, al inicio del archivo. Los datos entre corchetes (como `[Zona del salón]`) son pendientes y se muestran tal cual.
+- La fecha del evento se cambia una sola vez en el objeto `event`, al inicio del archivo.
 - Después de editar, corre `npm run spell` para confirmar que no haya errores de ortografía.
 
 ## Cambiar los íconos de la línea del tiempo

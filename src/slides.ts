@@ -839,5 +839,5 @@ const gracias: SlideDef = {
 };
 
 export const SLIDES: SlideDef[] = [
-  portada, agenda, tunnel, linea, bienvenida, islas, personajes, momentos, origen, problema, reveal, networking, gracias,
+  portada, agenda, personajes, tunnel, linea, bienvenida, islas, momentos, origen, problema, reveal, networking, gracias,
 ];
