@@ -130,22 +130,72 @@ const agenda: SlideDef = {
         <span class="sep"></span>
         <p class="body">${esc(C.agenda.body)}</p>
       </div>
-      <ol class="agenda-list">
-        ${C.agenda.items
+      <div class="agenda-tabs" role="tablist" aria-label="${esc(C.agenda.eyebrow)}">
+        <button class="agenda-tab is-on" type="button" role="tab" id="tab-guest" aria-controls="agenda-guest" aria-selected="true" data-view="guest">${esc(C.agenda.tabs.guest)}</button>
+        <button class="agenda-tab" type="button" role="tab" id="tab-internal" aria-controls="agenda-internal" aria-selected="false" data-view="internal">${esc(C.agenda.tabs.internal)}</button>
+      </div>
+      ${(['guest', 'internal'] as const)
+        .map(
+          (view) => `<ol class="agenda-list${view === 'guest' ? '' : ' is-off'}" id="agenda-${view}" role="tabpanel" aria-labelledby="tab-${view}" data-view="${view}">
+        ${(view === 'guest' ? C.agenda.guest : C.agenda.items)
           .map(
             (i) => `<li><span class="time">${esc(i.time)}</span><span class="act">${esc(i.activity)}${
               i.detail ? `<span class="det">${esc(i.detail)}</span>` : ''
             }</span></li>`,
           )
           .join('')}
-      </ol>
+      </ol>`,
+        )
+        .join('')}
     </div>`,
-  enter({ el, tl }) {
+  enter(s) {
+    const { el, tl } = s;
+    const tabs = qa<HTMLButtonElement>(el, '.agenda-tab');
+    const lists = qa(el, '.agenda-list');
+    // Siempre abre con la agenda del invitado.
+    let view = 'guest';
+    const paint = () => {
+      tabs.forEach((t) => {
+        const on = t.dataset.view === view;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      lists.forEach((l) => l.classList.toggle('is-off', l.dataset.view !== view));
+    };
+    paint();
+
     up(tl, q(el, '.eyebrow'), 0);
     maskUp(tl, qa(el, '.title .line'), 0.05);
     growX(tl, q(el, '.sep'), 0.35);
     up(tl, q(el, '.body'), 0.4);
-    tl.from(qa(el, '.agenda-list li'), { x: 140, autoAlpha: 0, duration: 0.75, ease: E, stagger: STAG }, 0.15);
+    tl.from(tabs, { y: -20, autoAlpha: 0, duration: 0.6, ease: E, stagger: 0.06 }, 0.1);
+    tl.from(qa(el, '.agenda-list[data-view="guest"] li'), { x: 140, autoAlpha: 0, duration: 0.75, ease: E, stagger: STAG }, 0.15);
+
+    // Cambio de agenda con las pestañas (al reasignar onclick no se duplican eventos).
+    const tablist = q(el, '.agenda-tabs');
+    tablist.onclick = (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.agenda-tab');
+      if (!btn || btn.dataset.view === view) return;
+      const from = q(el, `.agenda-list[data-view="${view}"]`);
+      view = btn.dataset.view!;
+      const to = q(el, `.agenda-list[data-view="${view}"]`);
+      if (e.detail > 0) btn.blur();
+      s.add(() => {
+        gsap.killTweensOf([...qa(el, '.agenda-list li')]);
+        const t = gsap.timeline();
+        t.to(qa(from, 'li'), { x: -60, autoAlpha: 0, duration: s.reduced ? 0.01 : 0.3, ease: 'power2.in', stagger: s.reduced ? 0 : 0.04 })
+          .add(() => {
+            paint();
+            gsap.set(qa(from, 'li'), { clearProps: 'all' });
+          })
+          .fromTo(
+            qa(to, 'li'),
+            { x: 120, autoAlpha: 0 },
+            { x: 0, autoAlpha: 1, duration: s.reduced ? 0.01 : 0.6, ease: E, stagger: s.reduced ? 0 : 0.06, clearProps: 'transform' },
+          );
+        return t;
+      });
+    };
   },
 };
 

@@ -220,12 +220,42 @@ body { touch-action: pan-y; }
   position: absolute;
   left: 860px;
   right: var(--margin);
-  top: 50%;
+  top: 572px;
   transform: translateY(-50%);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.agenda-list.is-off { visibility: hidden; }
+.agenda-tabs {
+  position: absolute;
+  left: 860px;
+  top: 104px;
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(10, 22, 29, 0.7);
+}
+.agenda-tab {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--soft);
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.agenda-tab:hover { color: var(--light); }
+.agenda-tab.is-on { background: var(--cyan); color: var(--on-cyan); }
+.agenda-tab:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .agenda-list li {
   display: grid;
   grid-template-columns: 210px 1fr;
