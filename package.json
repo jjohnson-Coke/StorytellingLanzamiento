@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "spell": "cspell --no-progress \"src/**/*\" \"index.html\" \"README.md\"",
     "deploy": "wrangler deploy",
-    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name tec360-lanzamiento"
+    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name storytellinglanzamiento"
   },
   "dependencies": {
     "gsap": "^3.15.1"

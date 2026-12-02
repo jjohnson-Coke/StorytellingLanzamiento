@@ -66,7 +66,7 @@ En pantalla completa, los controles se ocultan tras 2.5 s sin mover el mouse.
 
 El repositorio funciona con los dos caminos que ofrece Cloudflare. Elige solo uno.
 
-**Opción A · Pages (recomendada)**: Workers & Pages → Create → pestaña **Pages** → Connect to Git.
+**Opción A · Pages**: Workers & Pages → Create → pestaña **Pages** → Connect to Git.
 
 - Framework preset: `None`
 - Build command: `npm run build`
@@ -75,9 +75,9 @@ El repositorio funciona con los dos caminos que ofrece Cloudflare. Elige solo un
 
 Pages ignora `wrangler.toml` (no tiene `pages_build_output_dir`) y usa estos valores del panel.
 
-**Opción B · Workers**: Workers & Pages → Create → **Import a repository**.
+**Opción B · Workers (la que está en uso)**: Workers & Pages → Create → **Import a repository**.
 
-- Nombre del proyecto: `tec360-lanzamiento` (debe coincidir con `name` en `wrangler.toml`)
+- Nombre del proyecto: `storytellinglanzamiento` (coincide con `name` en `wrangler.toml`)
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 

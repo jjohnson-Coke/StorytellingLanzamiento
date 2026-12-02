@@ -1,10 +1,10 @@
-# Configuración de Cloudflare.
-# - Workers (Workers & Pages → Create → Workers → Import a repository):
-#   `npx wrangler deploy` compila y publica dist/ como archivos estáticos.
-# - Pages (Connect to Git): Pages ignora este archivo y usa la
-#   configuración del panel (build: npm run build, salida: dist).
-name = "tec360-lanzamiento"
+# Configuración de Cloudflare (Worker «storytellinglanzamiento», conectado a GitHub).
+# Cada push a main ejecuta `npm run build` y `npx wrangler deploy`,
+# que publica la carpeta dist/ como sitio estático.
+name = "storytellinglanzamiento"
 compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = true
 
 [build]
 command = "npm run build"
