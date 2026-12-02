@@ -13,7 +13,7 @@ export type Rich = string | Array<string | { text: string; accent: true }>;
 const c = (text: string) => ({ text, accent: true as const });
 
 export const event = {
-  brand: 'Tec360',
+  brand: 'TEC360',
   date: '10 de marzo',
   hall: '[Zona del salón]',
 };
@@ -21,7 +21,7 @@ export const event = {
 export const portada = {
   nav: 'Portada',
   eyebrow: 'Lanzamiento de marca',
-  lines: ['Bienvenidos', 'al universo', 'Tec360'],
+  lines: ['Bienvenidos', 'al universo', 'TEC360'],
   subtitle: `Experiencias VPAF · ${event.date}`,
 };
 
@@ -36,7 +36,7 @@ export const agenda = {
   guest: [
     { time: '5:00 p.m.', activity: 'El Punto de Partida', detail: 'Check-in y túnel del tiempo' },
     { time: '5:15 p.m.', activity: 'El Mundo 360', detail: 'Playground de experiencias y coctel de bienvenida' },
-    { time: '6:00 p.m.', activity: 'La Revelación', detail: 'Origen, el reto y Tec360' },
+    { time: '6:00 p.m.', activity: 'La Revelación', detail: 'Origen, el reto y TEC360' },
     { time: '6:55 p.m.', activity: 'La Gran Escena', detail: 'Musical en vivo estilo Broadway' },
     { time: '7:00 p.m.', activity: 'El Nuevo Comienzo', detail: 'Networking y regreso al Playground' },
   ],
@@ -78,7 +78,7 @@ export const lineaTiempo = {
     { year: '2020', text: 'Llegan los programas LiVE: Educación Continua a distancia y en vivo.', icon: 'live' },
     { year: '2022', text: 'Educación Continua Digital suma nuevas áreas temáticas y llega al metaverso.', icon: 'cube' },
     { year: '2024', text: 'Más de 158 mil participantes en Educación Continua.', icon: 'users' },
-    { year: '2026', text: 'Nace Tec360: aprendizaje para toda la vida.', highlight: true },
+    { year: '2026', text: 'Nace TEC360: aprendizaje para toda la vida.', highlight: true },
   ] as Milestone[],
   footer: 'Fuentes: Tecnológico de Monterrey (CONECTA, Observatorio IFE, Mosaico, boletín 81 aniversario) y Universidad Tecmilenio.',
 };
@@ -135,7 +135,7 @@ export const personajes = {
       id: 'mascota',
       tag: 'El compañero · Apoyo',
       name: 'La mascota',
-      alt: 'Mascota de Tec360',
+      alt: 'Mascota de TEC360',
       attributes: [
         { label: 'Acompañar', value: 95 },
         { label: 'Soluciones', value: 90 },
@@ -174,8 +174,8 @@ export const momentos = {
   title: 'Tres momentos clave',
   cards: [
     { n: '01', title: 'La plática', text: 'Donde nace la idea de la Educación Continua.', tone: 'default' },
-    { n: '02', title: 'El reto', text: 'Un panorama gris que marca el inicio del viaje.', tone: 'gray' },
-    { n: '03', title: 'La revelación', text: 'Tec360, la herramienta que lo resuelve.', tone: 'accent' },
+    { n: '02', title: 'El reto', text: 'El inicio del viaje: de la duda al propósito, la dirección y el crecimiento.', tone: 'default' },
+    { n: '03', title: 'La revelación', text: 'TEC360, la herramienta que lo resuelve.', tone: 'accent' },
   ] as Array<{ n: string; title: string; text: string; tone: 'default' | 'gray' | 'accent' }>,
 };
 
@@ -208,7 +208,7 @@ export const reveal = {
   nav: 'Momento 03 · La revelación',
   eyebrow: 'Momento 03 · La revelación',
   question: '¿Y si existiera una forma de recuperar el rumbo?',
-  answer: ['Tec360 es la herramienta que ', c('lo resuelve.')] as Rich,
+  answer: ['TEC360 es la herramienta que ', c('lo resuelve.')] as Rich,
 };
 
 export const networking = {
@@ -222,7 +222,7 @@ export const networking = {
 
 export const gracias = {
   nav: '¡Gracias!',
-  eyebrow: 'Lanzamiento Tec360',
+  eyebrow: 'Lanzamiento TEC360',
   title: '¡Gracias!',
-  lines: ['Bienvenidos a Tec360.', [c('Esto apenas comienza.')]] as Rich[],
+  lines: ['Bienvenidos a TEC360.', [c('Esto apenas comienza.')]] as Rich[],
 };

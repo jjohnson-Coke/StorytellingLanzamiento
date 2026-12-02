@@ -1,6 +1,6 @@
-# Tec360 · Lanzamiento de marca
+# TEC360 · Lanzamiento de marca
 
-Presentación web para el evento de lanzamiento de la marca Tec360 (Vicepresidencia de Aprendizaje para el Futuro, VPAF). Está hecha con Vite, TypeScript y GSAP, sin framework de UI. Cada slide se diseña en un escenario fijo de 1920×1080 que se escala para caber en cualquier pantalla sin deformarse.
+Presentación web para el evento de lanzamiento de la marca TEC360 (Vicepresidencia de Aprendizaje para el Futuro, VPAF). Está hecha con Vite, TypeScript y GSAP, sin framework de UI. Cada slide se diseña en un escenario fijo de 1920×1080 que se escala para caber en cualquier pantalla sin deformarse.
 
 ## Correrlo localmente
 

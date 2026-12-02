@@ -3,7 +3,7 @@ import type { IslandIcon, StationKind, TimelineIcon } from './content';
 
 export const ARC_PATH = 'M745 76 A490 490 0 1 1 255 76';
 
-export const logo = () => '<span class="logo" aria-label="Tec360"><span class="tec">TEC</span><span class="n">360</span></span>';
+export const logo = () => '<span class="logo" aria-label="TEC360"><span class="tec">TEC</span><span class="n">360</span></span>';
 
 /** Anillo de marca: círculo fino interior + arco cian abierto arriba. */
 export function ring(extraClass = ''): string {
