@@ -920,3 +920,140 @@ body.is-idle * { cursor: none !important; }
   background: #eaf8ff;
   box-shadow: 0 0 10px 3px rgba(143, 216, 255, 0.9);
 }
+
+/* ==========================================================
+   VERSIÓN MÓVIL (celular en vertical)
+   Escenario de 900×1600 (9:16). Solo aplica con .is-portrait,
+   que main.ts pone cuando la pantalla es más alta que ancha.
+   ========================================================== */
+:root.is-portrait { --margin: 56px; }
+:root.is-portrait #stage,
+:root.is-portrait .slide { width: 900px; height: 1600px; }
+
+/* Textos pequeños más grandes para leerse en el teléfono */
+.is-portrait .body { font-size: 32px; }
+.is-portrait .lede { font-size: 34px; }
+.is-portrait .col { width: auto !important; right: var(--margin); }
+
+/* 1 · Portada */
+.is-portrait .s-portada .ring { width: 640px; height: 640px; left: 130px; right: auto; top: 110px; }
+.is-portrait .s-portada .ring .logo { font-size: 128px; }
+.is-portrait .s-portada .col { top: 820px; bottom: auto; justify-content: flex-start; }
+.is-portrait .s-portada .display { font-size: 112px; }
+.is-portrait .s-portada .eyebrow { margin-bottom: 28px; }
+.is-portrait .s-portada .sep { margin: 40px 0 32px; }
+
+/* 2 · Agenda */
+.is-portrait .s-agenda .col { top: 80px; bottom: auto; justify-content: flex-start; }
+.is-portrait .s-agenda .title { font-size: 72px; }
+.is-portrait .s-agenda .eyebrow { margin-bottom: 24px; }
+.is-portrait .s-agenda .sep { margin: 32px 0 26px; }
+.is-portrait .s-agenda .body { max-width: none; }
+.is-portrait .agenda-tabs { left: var(--margin); top: 560px; }
+.is-portrait .agenda-list { left: var(--margin); right: var(--margin); top: 660px; transform: none; }
+.is-portrait .agenda-list li { grid-template-columns: 170px 1fr; gap: 20px; padding: 22px 0; }
+.is-portrait .agenda-list .time { font-size: 30px; }
+.is-portrait .agenda-list .act { font-size: 32px; }
+.is-portrait .agenda-list .det { font-size: 28px; }
+
+/* 3 · Personajes: tarjetas horizontales apiladas */
+.is-portrait .s-personajes .head { top: 70px; left: var(--margin); right: var(--margin); }
+.is-portrait .s-personajes .title { font-size: 72px; }
+.is-portrait .arrow { display: none; }
+.is-portrait .cards { top: 270px; left: var(--margin); right: var(--margin); flex-direction: column; gap: 34px; }
+.is-portrait .pwrap { width: 100%; }
+.is-portrait .pinner { display: grid; grid-template-columns: 230px 1fr; column-gap: 28px; align-items: center; padding: 22px 26px; }
+.is-portrait .avatar-stage { height: 280px; grid-row: 1 / span 6; }
+.is-portrait .avatar-stage img,
+.is-portrait .avatar-stage svg { height: 230px; }
+.is-portrait .ptag { margin: 0 0 4px; }
+.is-portrait .pname { margin-bottom: 12px; }
+.is-portrait .attr .row { font-size: 26px; }
+.is-portrait .attr + .attr { margin-top: 8px; }
+
+/* 4 · Túnel: los anillos giran 90° para un túnel vertical */
+.is-portrait .tunnel-svg { width: 1600px; height: 900px; left: -350px; top: 350px; transform: rotate(90deg); }
+.is-portrait .s-tunnel .center-top { left: var(--margin); right: var(--margin); }
+.is-portrait .s-tunnel .vignette { background: radial-gradient(ellipse 48% 26% at 50% 50%, rgba(5, 8, 11, 0.9) 0%, rgba(5, 8, 11, 0) 100%); }
+
+/* 5 · Línea del tiempo vertical */
+.is-portrait .s-linea .head { top: 70px; left: var(--margin); }
+.is-portrait .s-linea .title { font-size: 72px; }
+.is-portrait .timeline { top: 230px; left: var(--margin); right: var(--margin); grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }
+.is-portrait .tl-track { left: 9px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; transform-origin: 50% 0; background: linear-gradient(180deg, rgba(86, 180, 227, 0.35), var(--cyan)); }
+.is-portrait .tl-item { display: grid; grid-template-columns: 92px 1fr; column-gap: 26px; align-items: start; padding-left: 44px; }
+.is-portrait .tl-box { height: 92px; grid-row: 1 / span 2; }
+.is-portrait .tl-box svg { width: 50px; height: 50px; }
+.is-portrait .tl-item.is-hl .tl-box .logo { font-size: 23px; }
+.is-portrait .tl-dot { left: 0; top: 36px; }
+.is-portrait .tl-year { margin-top: 0; font-size: 40px; }
+.is-portrait .tl-text { margin-top: 4px; font-size: 28px; line-height: 1.3; }
+.is-portrait .s-linea .footer { bottom: 104px; }
+
+/* 6 · Bienvenida */
+.is-portrait .s-bienvenida .col { top: 80px; bottom: auto; justify-content: flex-start; }
+.is-portrait .s-bienvenida .sep { margin: 36px 0 30px; }
+.is-portrait .steps { left: var(--margin); right: var(--margin); top: 660px; transform: none; gap: 24px; }
+.is-portrait .step { grid-template-columns: 110px 1fr; padding: 30px 34px; }
+.is-portrait .step .num { font-size: 72px; }
+.is-portrait .step p { font-size: 30px; }
+
+/* 7 · Islas: cuadrícula de 3 columnas con cada estación */
+.is-portrait .s-islas .head { top: 60px; }
+.is-portrait .isl-note { left: 0; right: 0; top: 232px; margin: 0 auto; width: max-content; }
+.is-portrait .isl-floor,
+.is-portrait .beam,
+.is-portrait .visitor,
+.is-portrait .ptc { display: none; }
+.is-portrait .station { left: var(--pl) !important; top: var(--pt) !important; }
+.is-portrait .station > svg { transform: scale(0.7); transform-origin: 50% 0; }
+.is-portrait .st-globe::before { transform: scale(0.7); transform-origin: 50% 25%; }
+.is-portrait .sbase { left: var(--bl) !important; top: var(--bt) !important; width: 180px; height: 40px; }
+.is-portrait .isl-icon { left: var(--lx) !important; top: var(--ly) !important; width: 270px; margin-left: -135px; }
+.is-portrait .isl-icon svg { display: none; }
+
+/* 8 · Momentos */
+.is-portrait .s-momentos .head { top: 100px; left: var(--margin); right: var(--margin); }
+.is-portrait .s-momentos .display { font-size: 104px; }
+.is-portrait .mcards { top: 480px; left: var(--margin); right: var(--margin); grid-template-columns: 1fr; gap: 24px; }
+.is-portrait .mcard { min-height: 0; padding: 30px 36px 34px; }
+.is-portrait .mcard .num { font-size: 72px; }
+.is-portrait .mcard h3 { margin: 14px 0 8px; font-size: 44px; }
+.is-portrait .mcard p { font-size: 30px; }
+
+/* 9 · Origen */
+.is-portrait .s-origen .col { top: 70px; bottom: auto; justify-content: flex-start; }
+.is-portrait .s-origen .sep { margin: 32px 0 28px; }
+.is-portrait .s-origen .big { margin-top: 30px; }
+.is-portrait .dialog { left: 59px; top: 530px; }
+.is-portrait .person .pn { font-size: 30px; }
+
+/* 10 · El reto */
+.is-portrait .shift { grid-template-columns: 70px 1fr; row-gap: 2px; }
+.is-portrait .shift .from { grid-column: 1 / -1; font-size: 36px; }
+.is-portrait .shift .to { font-size: 84px; }
+.is-portrait .s-problema .body { margin-top: 36px; max-width: none; }
+.is-portrait .dawn { right: -500px; top: 500px; }
+
+/* 11 · Revelación */
+.is-portrait .s-reveal .head { top: 100px; left: var(--margin); right: var(--margin); }
+.is-portrait .reveal-fx { left: 450px; top: 720px; }
+.is-portrait .s-reveal .ring { width: 440px; height: 440px; left: 230px; top: 500px; }
+.is-portrait .s-reveal .ring .logo { font-size: 84px; }
+.is-portrait .s-reveal .answer { top: 1030px; left: var(--margin); right: var(--margin); }
+
+/* 12 · Networking */
+.is-portrait .s-networking .col { top: 70px; bottom: auto; justify-content: flex-start; }
+.is-portrait .net { left: 80px; top: 790px; }
+
+/* 13 · Gracias */
+.is-portrait .halo { left: 160px; top: 80px; width: 580px; height: 580px; }
+.is-portrait .thanks-ring { left: 190px; top: 110px; width: 520px; height: 520px; }
+.is-portrait .thanks-ring .ring { width: 520px; height: 520px; }
+.is-portrait .thanks-ring .ring .logo { font-size: 104px; }
+.is-portrait .s-gracias .col { top: 740px; bottom: auto; justify-content: flex-start; }
+.is-portrait .s-gracias .display { font-size: 150px; }
+
+/* Controles */
+.is-portrait .btn-fs.is-unsupported,
+.btn-fs.is-unsupported { display: none; }

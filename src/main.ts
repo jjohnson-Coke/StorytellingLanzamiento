@@ -54,17 +54,24 @@ const live = controls.querySelector('#live')!;
 /* ==========================================================
    Escalado del escenario (letterbox, sin deformar)
    ========================================================== */
+// Versión móvil: con la pantalla en vertical se usa un escenario de 900×1600.
+let portrait = false;
 function fit() {
   const w = viewport.clientWidth;
   const h = viewport.clientHeight;
-  const s = Math.min(w / 1920, h / 1080);
-  const x = (w - 1920 * s) / 2;
-  const y = (h - 1080 * s) / 2;
+  const nowPortrait = h > w * 1.05;
+  if (nowPortrait !== portrait) {
+    portrait = nowPortrait;
+    document.documentElement.classList.toggle('is-portrait', portrait);
+    if (current >= 0) remount(); // ajusta la slide actual al nuevo diseño
+  }
+  const W = portrait ? 900 : 1920;
+  const H = portrait ? 1600 : 1080;
+  const s = Math.min(w / W, h / H);
+  const x = (w - W * s) / 2;
+  const y = (h - H * s) / 2;
   stage.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
 }
-window.addEventListener('resize', fit);
-window.visualViewport?.addEventListener('resize', fit);
-fit();
 
 /* ==========================================================
    Ciclo de vida de cada slide
@@ -196,6 +203,21 @@ function goTo(target: number, opts: { revealSteps?: boolean; immediate?: boolean
       if (liveScene === scene) scene.tl.play(0);
     });
   }
+}
+
+/** Vuelve a montar la slide actual (al cambiar entre horizontal y vertical). */
+function remount() {
+  if (transition) transition.progress(1);
+  cleanupLeaving();
+  if (!liveScene) return;
+  const revealed = stepIndex;
+  liveScene.ctx.revert();
+  liveScene = mount(current);
+  if (revealed && liveScene.steps.length) {
+    liveScene.steps.forEach((s) => s.instant());
+    stepIndex = liveScene.steps.length;
+  }
+  liveScene.tl.progress(1);
 }
 
 function next() {
@@ -342,6 +364,12 @@ function onFsChange() {
   wake();
   setTimeout(fit, 50);
 }
+// iPhone no permite pantalla completa en páginas web: se oculta el botón.
+const fsSupported = Boolean(
+  (document as FSDoc & { fullscreenEnabled?: boolean; webkitFullscreenEnabled?: boolean }).fullscreenEnabled ||
+    (document as FSDoc & { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled,
+);
+fsBtn.classList.toggle('is-unsupported', !fsSupported);
 fsBtn.addEventListener('click', (e) => {
   toggleFullscreen();
   if (e.detail > 0) fsBtn.blur();
@@ -362,6 +390,10 @@ window.addEventListener('pointerdown', wake, { passive: true });
 /* ==========================================================
    Arranque
    ========================================================== */
+window.addEventListener('resize', fit);
+window.visualViewport?.addEventListener('resize', fit);
+fit();
+
 const start = () => goTo(fromHash() ?? 0, { immediate: true });
 if (document.fonts?.ready) {
   // Espera a la fuente (máx. 1.5 s) para que la primera entrada no salte.

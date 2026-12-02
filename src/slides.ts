@@ -274,7 +274,8 @@ const linea: SlideDef = {
     const items = qa(el, '.tl-item');
     const start = 0.15;
     const D = 0.85;
-    tl.from(q(el, '.tl-track'), { scaleX: 0, duration: D, ease: 'sine.inOut' }, start);
+    const vertical = document.documentElement.classList.contains('is-portrait');
+    tl.from(q(el, '.tl-track'), { [vertical ? 'scaleY' : 'scaleX']: 0, duration: D, ease: 'sine.inOut' }, start);
     // Cada hito aparece cuando la línea lo alcanza (inversa de sine.inOut)
     items.forEach((it, i) => {
       const f = i / items.length;
@@ -333,6 +334,15 @@ const bienvenida: SlideDef = {
   },
 };
 
+/** Posición de cada isla en la versión móvil: cuadrícula de 3 columnas. */
+function islandPortrait(i: number, w: number, h: number) {
+  const col = i === 6 ? 1 : i % 3;
+  const row = Math.floor(i / 3);
+  const cx = [187, 450, 713][col];
+  const top = 330 + row * 340;
+  return `--pl:${cx - w / 2}px;--pt:${top + 240 - h * 0.7}px;--bl:${cx - 90}px;--bt:${top + 222}px;--lx:${cx}px;--ly:${top + 252}px`;
+}
+
 const islas: SlideDef = {
   id: 'islas',
   nav: C.islas.nav,
@@ -363,11 +373,11 @@ const islas: SlideDef = {
         })
         .join('')}
       <span class="ptc"></span><span class="ptc"></span><span class="ptc"></span>
-      ${C.islas.islands.map((i) => `<span class="sbase" style="left:${i.x - 130}px;top:822px"></span>`).join('')}
+      ${C.islas.islands.map((i, k) => `<span class="sbase" style="left:${i.x - 130}px;top:822px;${islandPortrait(k, 200, 320)}"></span>`).join('')}
       ${C.islas.islands
-        .map((i) => {
+        .map((i, k) => {
           const sz = STATION_SIZE[i.station];
-          return `<div class="station st-${i.station}" style="left:${i.x - sz.w / 2}px;top:${sz.top}px;width:${sz.w}px;height:${sz.h}px">${station(i.station, i.icon)}</div>`;
+          return `<div class="station st-${i.station}" style="left:${i.x - sz.w / 2}px;top:${sz.top}px;width:${sz.w}px;height:${sz.h}px;${islandPortrait(k, sz.w, sz.h)}">${station(i.station, i.icon)}</div>`;
         })
         .join('')}
       ${visitors.map((v, k) => `<div class="visitor" style="left:${v.x - (v.h / 180) * 30}px;top:${v.feet - v.h}px">${visitor(v.h, k)}</div>`).join('')}
@@ -376,7 +386,7 @@ const islas: SlideDef = {
         <h2 class="title">${esc(C.islas.title)}</h2>
       </div>
       <p class="isl-note">${esc(C.islas.note)}</p>
-      ${C.islas.islands.map((i) => `<div class="isl-icon" style="left:${i.x}px">${icon(i.icon)}<span>${esc(i.name)}</span></div>`).join('')}
+      ${C.islas.islands.map((i, k) => `<div class="isl-icon" style="left:${i.x}px;${islandPortrait(k, 200, 320)}">${icon(i.icon)}<span>${esc(i.name)}</span></div>`).join('')}
     </div>`;
   },
   enter(s) {

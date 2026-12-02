@@ -62,6 +62,16 @@ En la slide 11 (la revelación), el primer avance dispara el desbloqueo de la ma
 
 En pantalla completa, los controles se ocultan tras 2.5 s sin mover el mouse.
 
+## Versión móvil
+
+La misma liga funciona en computadora y en celular:
+
+- **Pantalla o proyector (horizontal):** escenario de 1920×1080.
+- **Celular en vertical:** cambia solo a un diseño vertical de 900×1600, con textos más grandes y cada slide reacomodada (línea del tiempo vertical, islas en cuadrícula, tarjetas apiladas).
+- Si giras el celular, cambia de diseño sin perder la slide ni el paso en el que vas.
+
+En el celular se avanza deslizando el dedo o tocando la mitad derecha o izquierda de la pantalla. Los estilos de la versión móvil están al final de `src/styles.css`, en el bloque `.is-portrait`.
+
 ## Publicación en Cloudflare
 
 El repositorio funciona con los dos caminos que ofrece Cloudflare. Elige solo uno.
