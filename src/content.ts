@@ -27,7 +27,7 @@ export const portada = {
 export const agenda = {
   nav: 'Agenda',
   eyebrow: 'Agenda',
-  title: ['Una noche', 'para', [c('sentirlo todo')]] as Rich[],
+  title: ['Una noche', [c('que emociona')]] as Rich[],
   body: 'Entrar, explorar, emocionarse y conectar.',
   /** Pestañas para cambiar entre las dos agendas (la del invitado se muestra primero). */
   tabs: { guest: 'Agenda del invitado', internal: 'Agenda interna' },
