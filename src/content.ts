@@ -27,7 +27,7 @@ export const portada = {
 export const agenda = {
   nav: 'Agenda',
   eyebrow: 'Agenda',
-  title: ['Cinco', 'momentos', 'clave'],
+  title: ['Una noche', 'para', [c('sentirlo todo')]] as Rich[],
   body: 'Entrar, explorar, emocionarse y conectar.',
   /** Pestañas para cambiar entre las dos agendas (la del invitado se muestra primero). */
   tabs: { guest: 'Agenda del invitado', internal: 'Agenda interna' },
@@ -36,7 +36,6 @@ export const agenda = {
     { time: '5:00 p.m.', activity: 'El Punto de Partida', detail: 'Check-in y túnel del tiempo' },
     { time: '5:15 p.m.', activity: 'El Mundo 360', detail: 'Playground de experiencias y coctel de bienvenida' },
     { time: '6:00 p.m.', activity: 'La Revelación', detail: 'Origen, el reto y TEC360' },
-    { time: '6:55 p.m.', activity: 'La Gran Escena', detail: 'Musical en vivo estilo Broadway' },
     { time: '7:00 p.m.', activity: 'El Nuevo Comienzo', detail: 'Networking y regreso al Playground' },
   ],
   /** Como la vemos internamente. */
